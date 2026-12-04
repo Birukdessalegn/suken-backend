@@ -1,3 +1,4 @@
+
 const mysql = require('mysql2/promise');
 
 const pool = mysql.createPool({
@@ -9,6 +10,10 @@ const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   timezone: 'Z',
+
+  // Local development only; prefer TLS in production
+  allowPublicKeyRetrieval:
+    process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true',
 });
 
 async function query(sql, params = []) {
@@ -20,12 +25,14 @@ async function withTransaction(fn) {
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
+
     const tx = {
       query: async (sql, params = []) => {
         const [rows] = await conn.query(sql, params);
         return rows;
       },
     };
+
     const result = await fn(tx);
     await conn.commit();
     return result;
