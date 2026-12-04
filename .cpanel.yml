@@ -1,7 +1,7 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/ambbatxv/sukenbejeapi.ambbatech.com/
+    - export DEPLOYPATH=/home/ambbatxv/suken-bejeapi.ambbatech.com/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -R * $DEPLOYPATH
     - /bin/mkdir -p $DEPLOYPATH/uploads $DEPLOYPATH/tmp
