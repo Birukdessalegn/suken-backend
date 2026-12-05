@@ -6,6 +6,7 @@
 3. Create a MySQL user with a strong password.
 4. Under **Add User to Database**, assign the user to the database with **ALL PRIVILEGES**.
 5. Open **cPanel → phpMyAdmin**, select your database, open the **SQL** tab, paste [`sql/schema.sql`](./sql/schema.sql), and click **Go**.
+   If the database was already initialized, run [`sql/migrations/001_invitation_codes.sql`](./sql/migrations/001_invitation_codes.sql) to add one-time invitation-code storage.
 
 ## 2. Create Email Account for Email OTP
 1. Open **cPanel → Email Accounts** and create `noreply@yourdomain.com`.

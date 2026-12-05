@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS invitation_codes (
+  invitation_id VARCHAR(64) PRIMARY KEY,
+  code_hash VARCHAR(128) NOT NULL,
+  expires_at DATETIME(3) NOT NULL,
+  consumed TINYINT(1) NOT NULL DEFAULT 0,
+  attempts INT NOT NULL DEFAULT 0,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  FOREIGN KEY (invitation_id) REFERENCES invitations(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
