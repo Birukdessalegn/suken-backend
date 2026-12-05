@@ -22,8 +22,8 @@ app.use(express.json({ limit: '2mb' }));
 const uploadDir = process.env.UPLOAD_DIR || path.join(__dirname, 'uploads');
 app.use('/uploads', express.static(uploadDir));
 
-app.get('/api/health', (_, res) => {
-  res.json({ ok: true, service: 'suken-beje-backend', time: new Date().toISOString() });
+app.get('/', (_, res) => {
+  res.status(200).json({ ok: true, service: 'suken-beje-backend' });
 });
 
 app.use('/api/auth', authRoutes);

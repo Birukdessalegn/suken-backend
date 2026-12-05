@@ -42,20 +42,27 @@ async function sendEmailOtp(email) {
   }
 
   const transporter = createTransporter();
-  await transporter.sendMail({
-    from: process.env.SMTP_FROM || process.env.SMTP_USER,
-    to: normalized,
-    subject: 'Your Suken Beje Verification Code',
-    text: `Your Suken Beje verification code is: ${code}\n\nThis code expires in ${OTP_TTL_MINUTES} minutes.`,
-    html: `
-      <div style="font-family:sans-serif;max-width:440px;margin:auto;padding:24px;border:1px solid #eceaf2;border-radius:12px;">
-        <h2 style="color:#402078;margin-top:0;">Suken Beje (ሱቄን በእጄ)</h2>
-        <p>Use this verification code to sign in:</p>
-        <div style="font-size:28px;font-weight:800;letter-spacing:6px;color:#402078;padding:12px 0;">${code}</div>
-        <p style="color:#666;font-size:13px;">This code expires in ${OTP_TTL_MINUTES} minutes.</p>
-      </div>
-    `,
-  });
+  const info = await transporter.sendMail({
+  from: process.env.SMTP_FROM || process.env.SMTP_USER,
+  to: normalized,
+  subject: 'Your Suken Beje Verification Code',
+  text: `Your Suken Beje verification code is: ${code}\n\nThis code expires in ${OTP_TTL_MINUTES} minutes.`,
+  html: `
+    <div style="font-family:sans-serif;max-width:440px;margin:auto;padding:24px;border:1px solid #eceaf2;border-radius:12px;">
+      <h2 style="color:#402078;">Suken Beje (ሱቄን በእጄ)</h2>
+      <p>Use this verification code to sign in:</p>
+      <div style="font-size:28px;font-weight:800;letter-spacing:6px;color:#402078;padding:12px 0;">${code}</div>
+      <p style="color:#666;font-size:13px;">This code expires in ${OTP_TTL_MINUTES} minutes.</p>
+    </div>
+  `,
+});
+
+console.log('OTP email accepted by SMTP:', {
+  accepted: info.accepted,
+  rejected: info.rejected,
+  response: info.response,
+  messageId: info.messageId,
+});
 }
 
 async function sendSmsOtp(phoneNumber) {
